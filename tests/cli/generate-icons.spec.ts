@@ -83,8 +83,10 @@ describe('ssg generate-icons', () => {
     const publicFiles = await fs.readdir(join(dir, 'public')).catch(() => [])
 
     // A tab bar asks for the small ones, a bookmark list and a pinned tile for
-    // the large ones, and a legacy Windows shell for the ICO.
-    for (const size of [32, 48, 96, 128, 256]) {
+    // the large ones, the iOS home screen for 180, and a link preview for 512 —
+    // WhatsApp and Slack read `og:image` and rasterise nothing, so the preview
+    // picture has to be a PNG that is already on disk.
+    for (const size of [32, 48, 96, 128, 180, 256, 512]) {
       expect(publicFiles).toContain(`favicon-${size}.png`)
     }
 

@@ -53,12 +53,15 @@ export interface GenerateIconsResult {
 /**
  * The sizes a site actually needs.
  *
- * 48 and 96 are what a browser tab and a bookmark list ask for; 128 is a
- * Windows shortcut and a macOS bookmark tile; 256 survives a pinned tile on a
- * high-density display. The ICO carries the three a legacy Windows shell reads.
+ * A browser tab asks for 32 and a bookmark list for 48–96; 128 is a Windows
+ * shortcut and a macOS bookmark tile; 180 is the iOS home-screen icon
+ * (`apple-touch-icon`); 256 and 512 survive a pinned tile on a high-density
+ * display, and **512 is the `og:image`** — a chat client fetches that tag and
+ * rasterises nothing, so the preview picture has to be a PNG that already exists.
+ * The ICO carries the three a legacy Windows shell reads.
  */
 const DEFAULT_SIZES: IconSizes = {
-  pngSizes: [32, 48, 96, 128, 256],
+  pngSizes: [32, 48, 96, 128, 180, 256, 512],
   icoSizes: [16, 24, 32, 48, 64]
 }
 

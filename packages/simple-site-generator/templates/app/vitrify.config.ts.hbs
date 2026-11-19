@@ -58,10 +58,12 @@ const ssg: SimpleSiteGenerator['ssg'] = {
   // The header mark. `pnpm run generate:icons` renders the favicons from
   // `logo.svg` and copies it here, so the two are always the same artwork.
   logo: '/logo.svg',
-  // The image a shared link shows. Leave it unset and `og:image` is simply not
-  // emitted; point it at a 1200x630 file in `public/` once you have one, and the
-  // Twitter card switches from `summary` to `summary_large_image` by itself.
-  // image: '/images/social-card.jpg',
+  // The image a shared link shows — the picture in a WhatsApp or Slack preview.
+  // Those clients read this one tag and rasterise nothing, so it has to be a PNG
+  // that already exists; `generate:icons` writes `favicon-512.png` from the same
+  // artwork as the header mark. Swap it for a 1200x630 card once you have one, and
+  // the Twitter card switches from `summary` to `summary_large_image` by itself.
+  image: '/favicon-512.png',
   // Rendered from the `--template` value passed to `ssg init`. It selects which
   // template module the app imports, so it must be templated, not hardcoded.
   template: '{{ template }}',
